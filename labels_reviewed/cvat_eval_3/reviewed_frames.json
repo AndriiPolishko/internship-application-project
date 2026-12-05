@@ -1,0 +1,13 @@
+{
+ "source": "labels_reviewed/cvat_eval_3",
+ "frames": [
+  "eval_3_trimmed_000000.jpg",
+  "eval_3_trimmed_000032.jpg",
+  "eval_3_trimmed_000064.jpg",
+  "eval_3_trimmed_000096.jpg",
+  "eval_3_trimmed_000128.jpg",
+  "eval_3_trimmed_000160.jpg",
+  "eval_3_trimmed_000192.jpg",
+  "eval_3_trimmed_000224.jpg"
+ ]
+}

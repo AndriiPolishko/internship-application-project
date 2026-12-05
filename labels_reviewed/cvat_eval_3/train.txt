@@ -1,0 +1,8 @@
+data/obj_train_data/eval_3_trimmed_000000.jpg
+data/obj_train_data/eval_3_trimmed_000032.jpg
+data/obj_train_data/eval_3_trimmed_000064.jpg
+data/obj_train_data/eval_3_trimmed_000096.jpg
+data/obj_train_data/eval_3_trimmed_000128.jpg
+data/obj_train_data/eval_3_trimmed_000160.jpg
+data/obj_train_data/eval_3_trimmed_000192.jpg
+data/obj_train_data/eval_3_trimmed_000224.jpg

@@ -1,0 +1,5 @@
+{
+ "conf": 0.4,
+ "val_f1": 0.685,
+ "chosen_on": "val (hand-reviewed TRAINING frames), max F1 at IoU 0.5"
+}

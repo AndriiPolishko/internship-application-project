@@ -1,0 +1,31 @@
+# Vehicle detector under 500k parameters (491,178), for a small board on the drone.
+# Changes from stock YOLO11n (2.6M params, 80 classes):
+#   1. No P5 level (stride 32). The backbone stops at P4 and the head detects at P3 (stride 8) and P4 (stride 16).
+#      Vehicles here are small: ~15-30 px in the far band at imgsz 1920. In YOLO11n the P5 layers (256 channels)
+#      hold most of the weights and mainly serve large objects.
+#   2. No C2PSA attention block: on a 1920 input it would attend over 120x120 P4 cells (cost grows with the square).
+#   3. reg_max 1 (no DFL, as in YOLO26): the head's box branch shrinks from 64 to 16 channels.
+#   4. The head's P4 block has 64 channels instead of 128.
+#   5. nc = 1 (vehicle).
+# Width 0.25 as in YOLO11n, so layers 0-6 have the same shapes and start from COCO-pretrained yolo11n.pt.
+nc: 1
+reg_max: 1
+scales:
+  t: [0.50, 0.25, 1024] # [depth, width, max_channels]
+backbone:
+  - [-1, 1, Conv, [64, 3, 2]] # 0-P1/2      16 ch
+  - [-1, 1, Conv, [128, 3, 2]] # 1-P2/4     32 ch
+  - [-1, 2, C3k2, [256, False, 0.25]] # 2   64 ch
+  - [-1, 1, Conv, [256, 3, 2]] # 3-P3/8     64 ch
+  - [-1, 2, C3k2, [512, False, 0.25]] # 4  128 ch
+  - [-1, 1, Conv, [512, 3, 2]] # 5-P4/16   128 ch
+  - [-1, 2, C3k2, [512, True]] # 6         128 ch
+  - [-1, 1, SPPF, [512, 5]] # 7            128 ch
+head:
+  - [-1, 1, nn.Upsample, [None, 2, "nearest"]]
+  - [[-1, 4], 1, Concat, [1]] # cat backbone P3
+  - [-1, 2, C3k2, [256, False]] # 10 (P3/8)  64 ch
+  - [-1, 1, Conv, [256, 3, 2]]
+  - [[-1, 7], 1, Concat, [1]] # cat P4
+  - [-1, 2, C3k2, [256, False]] # 13 (P4/16) 64 ch
+  - [[10, 13], 1, Detect, [nc]] # Detect(P3, P4)

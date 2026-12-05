@@ -1,0 +1,25 @@
+.venv/
+__pycache__/
+.DS_Store
+# large or re-creatable
+/videos/
+/frames/
+/frames_eval/
+cvat_upload/
+cvat_*.zip
+labels_raw/**/*.txt
+yolo11x.pt
+detector/yolo11n.pt
+detector/data/
+detector/runs/*/weights/last.pt
+logs/
+tmp/
+vis/
+other/
+# CVAT exports contain the account owner's name and email in their metadata: keep them local.
+# The ground truth used for the metrics is in labels_gt/ (plain YOLO txt).
+labels_reviewed/*.zip
+labels_reviewed/**/annotations.xml
+ml_engineer_test_task_v2.pdf
+notes.ipynb
+labels_raw/yolo/eval_2/

@@ -1,0 +1,42 @@
+{
+ "threshold": 0.4,
+ "n_frames": 31,
+ "gt_boxes_beyond_400m": 74,
+ "clips": {
+  "13722965_2160_3840_30fps": {
+   "frames": 23,
+   "gt_boxes": 60
+  },
+  "eval_3_trimmed": {
+   "frames": 8,
+   "gt_boxes": 242
+  }
+ },
+ "bands": {
+  "0-200 m": {
+   "gt_boxes": 155,
+   "tp": 92,
+   "fn": 63,
+   "fp": 51,
+   "detection_rate": 0.594,
+   "precision": 0.643,
+   "false_alarms_per_min": 98.71,
+   "ttfd_mean_s": 0.16,
+   "ttfd_not_detected_within_3s": 14,
+   "ap50": 0.651
+  },
+  "200-400 m": {
+   "gt_boxes": 73,
+   "tp": 26,
+   "fn": 47,
+   "fp": 12,
+   "detection_rate": 0.356,
+   "precision": 0.684,
+   "false_alarms_per_min": 23.23,
+   "ttfd_mean_s": 0.34,
+   "ttfd_not_detected_within_3s": 18,
+   "ap50": 0.473
+  }
+ },
+ "ap50_both_bands": 0.589
+}

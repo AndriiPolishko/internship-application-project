@@ -1,0 +1,21 @@
+{
+  "match_iou": 0.4,
+  "yolo_classes": [
+    "car",
+    "truck",
+    "bus"
+  ],
+  "yolo": {
+    "low": 0.1,
+    "high": 0.25
+  },
+  "owl": {
+    "low": 0.3,
+    "high": 0.5
+  },
+  "_frozen": "2026-12-04, before any eval frame was reviewed. Picked from `fuse.py report` on TRAINING frames only (labels_raw/owl_calib: every 15th frame, 5 frames of 3405804 available at the time).",
+  "_rule": "Fixed before reading the table: high = lowest score from which every bin is confirmed by the other model >= 80%; low = lowest bin confirmed >= 30%.",
+  "_owl": "Agreement rises with score (4% at 0.10 -> 79% at 0.40-0.50), so the rule applies as written: low 0.30, high 0.50 (0.40-0.50 is 79%, just under 80%).",
+  "_yolo": "Agreement is flat (55-100%) in all bins, even 0.7+ is only 77%: the ceiling is OWLv2's recall, not YOLO's precision, so the 80% rule cannot be met. Low-score YOLO boxes are mostly real (65% confirmed at 0.10-0.15), and deleting a wrong box in review is cheaper than drawing a missed one, so low = 0.10. high = 0.25, where agreement reaches the level of YOLO's top bins.",
+  "_classes": "COCO classes of YOLO boxes that count as vehicle. Motorcycles and bicycles are excluded (decided 2026-12-04): the distance estimate assumes a car-sized object, and the dense scooter traffic in 3405804 cannot be boxed reliably. OWLv2 is not prompted for them either. In review, delete any box on a motorcycle or bicycle."
+}
